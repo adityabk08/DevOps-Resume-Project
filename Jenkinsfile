@@ -31,20 +31,20 @@ pipeline {
     }
 
     post {
-
         success {
             slackSend(
                 channel: '#helpp',
-                message: 'SUCCESS: Resume website deployed successfully!'
+                message: 'SUCCESS: Resume website deployed successfully!',
+                tokenCredentialId: 'bb1'
             )
         }
 
         failure {
             slackSend(
                 channel: '#helpp',
-                message: 'FAILED: Resume website deployment failed!'
+                message: 'FAILED: Resume website deployment failed!',
+                tokenCredentialId: 'bb1'
             )
         }
-
     }
 }

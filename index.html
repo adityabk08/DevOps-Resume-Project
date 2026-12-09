@@ -1,26 +1,482 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Resume</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya B K | Developer Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 16, 32, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #22d3ee;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 88vh;
+            padding: 100px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(124,58,237,0.25), transparent 35%),
+                radial-gradient(circle at 15% 80%, rgba(6,182,212,0.18), transparent 35%);
+        }
+
+        .tag {
+            color: #22d3ee;
+            border: 1px solid #22d3ee;
+            border-radius: 25px;
+            padding: 7px 16px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #b8c0d4;
+            max-width: 620px;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #7c3aed, #0891b2);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(34,211,238,0.2);
+        }
+
+        /* General Sections */
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #9ca3af;
+            margin-bottom: 35px;
+        }
+
+        /* About Section */
+        .about-box {
+            background: #151d32;
+            border: 1px solid #29344e;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 850px;
+            color: #cbd5e1;
+        }
+
+        /* Skills Section */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .skill {
+            background: #151d32;
+            border: 1px solid #34415e;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #c4b5fd;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: #22d3ee;
+            transform: translateY(-3px);
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #151d32;
+            border: 1px solid #29344e;
+            padding: 25px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(124,58,237,0.12);
+        }
+
+        .project-card h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #aeb8ca;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            color: #67e8f9;
+            background: rgba(8,145,178,0.13);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: linear-gradient(120deg, #312e81, #164e63);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: #dbeafe;
+            margin: 12px 0 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 10px 22px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #8993a8;
+            border-top: 1px solid #29344e;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 75px 6%;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .contact-box {
+                padding: 28px 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Aditya B K</h1>
-    <h2>Computer Science Student</h2>
 
-    <h3>About Me</h3>
-    <p>I am interested in software development
-    and DevOps technologies.</p>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Aditya.dev</div>
 
-    <h3>Skills</h3>
-    <p>Python | Java | C | Git | Docker</p>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <h3>Education</h3>
-    <p>Computer Science Engineering</p>
+    <!-- Home Section -->
+    <section class="hero" id="home">
 
-    <h3>Projects</h3>
-    <p>Online Food Delivery System</p>
-    <p>Automated CI/CD Resume Deployment</p>
+        <span class="tag">Computer Science Engineering Student</span>
+
+        <h1>
+            Hi, I'm <span class="gradient-text">Aditya B K</span>
+        </h1>
+
+        <p>
+            I am passionate about software development, problem solving
+            and learning modern technologies. I enjoy building practical
+            projects and exploring the world of DevOps.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Projects</a>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+
+        <h2 class="section-title">
+            About <span class="gradient-text">Me</span>
+        </h2>
+
+        <p class="section-subtitle">A little introduction</p>
+
+        <div class="about-box">
+            I am a Computer Science Engineering student interested in
+            software development and technology.
+
+            I enjoy learning programming languages, developing applications
+            and working on projects that solve real-world problems.
+
+            I am also exploring DevOps tools and practices such as Git,
+            Docker, Jenkins and Kubernetes.
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+
+        <h2 class="section-title">
+            My <span class="gradient-text">Skills</span>
+        </h2>
+
+        <p class="section-subtitle">Technologies I have worked with</p>
+
+        <div class="skills">
+            <span class="skill">C</span>
+            <span class="skill">Java</span>
+            <span class="skill">Python</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Docker</span>
+            <span class="skill">Jenkins</span>
+            <span class="skill">Kubernetes</span>
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+
+        <h2 class="section-title">
+            My <span class="gradient-text">Projects</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Some projects I have worked on
+        </p>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <h3>DevOps Resume Project</h3>
+
+                <p>
+                    A personal portfolio website integrated with a
+                    Docker-based deployment workflow and Jenkins
+                    automation pipeline.
+                </p>
+
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">Docker</span>
+                <span class="project-tag">Jenkins</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Smart Parking DFA</h3>
+
+                <p>
+                    A parking management model designed using a
+                    Deterministic Finite Automaton to track vehicle
+                    entries and exits.
+                </p>
+
+                <span class="project-tag">Automata</span>
+                <span class="project-tag">JFLAP</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Food Sharing Platform</h3>
+
+                <p>
+                    A web application concept that connects surplus
+                    food donors with organizations and people in need.
+                </p>
+
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JavaScript</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Image Classification</h3>
+
+                <p>
+                    A machine learning project that classifies images
+                    into different categories using a trained model.
+                </p>
+
+                <span class="project-tag">Python</span>
+                <span class="project-tag">TensorFlow</span>
+                <span class="project-tag">Machine Learning</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <div class="contact-box">
+
+            <h2 class="section-title">Let's Connect</h2>
+
+            <p>
+                Interested in technology, development and new opportunities.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="https://github.com/adityabk08"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © <span id="year"></span> Aditya B K. All rights reserved.
+        </p>
+
+        <p>Designed with HTML, CSS and JavaScript.</p>
+
+    </footer>
+
+    <script>
+        // Automatically display the current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
 
 </body>
 </html>

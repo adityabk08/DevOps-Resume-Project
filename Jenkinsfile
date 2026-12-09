@@ -16,15 +16,15 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t aditya-resume:latest .'
+                bat '"C:\\Users\\adity\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t aditya-resume:latest .'
             }
         }
 
         stage('Deploy Website') {
             steps {
                 bat '''
-                docker rm -f aditya-resume 2>NUL
-                docker run -d --name aditya-resume -p 8085:80 aditya-resume:latest
+                "C:\\Users\\adity\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" rm -f aditya-resume 2>NUL
+                "C:\\Users\\adity\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run -d --name aditya-resume -p 8085:80 aditya-resume:latest
                 '''
             }
         }

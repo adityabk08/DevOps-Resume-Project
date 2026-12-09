@@ -31,18 +31,20 @@ pipeline {
     }
 
     post {
+
         success {
             slackSend(
-                channel: '#devops-project',
+                channel: '#helpp',
                 message: 'SUCCESS: Resume website deployed successfully!'
             )
         }
 
         failure {
             slackSend(
-                channel: '#devops-project',
+                channel: '#helpp',
                 message: 'FAILED: Resume website deployment failed!'
             )
         }
+
     }
 }

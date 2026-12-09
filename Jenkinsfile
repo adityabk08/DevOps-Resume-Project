@@ -7,7 +7,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -35,7 +34,7 @@ pipeline {
             slackSend(
                 channel: '#helpp',
                 message: 'SUCCESS: Resume website deployed successfully!',
-                tokenCredentialId: 'bb1'
+                tokenCredentialId: 'b1'
             )
         }
 
@@ -43,7 +42,7 @@ pipeline {
             slackSend(
                 channel: '#helpp',
                 message: 'FAILED: Resume website deployment failed!',
-                tokenCredentialId: 'bb1'
+                tokenCredentialId: 'b1'
             )
         }
     }
